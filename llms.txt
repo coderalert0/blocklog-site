@@ -16,6 +16,7 @@ Blocklog's currency, night and cross-country figures are aids: check them agains
 - Also free: Siri and Shortcuts (total time, currency, log a flight), a flight timer (Now for Out, Off, On and In), totals by aircraft type and by category and class, hours as decimal or hours and minutes, a duplicate finder, each flight's change history, undo after a delete, and a spreadsheet template for paper logbooks.
 - Privacy: no account, no Blocklog server, no analytics. App Store privacy label: Data Not Collected.
 - Runs on iPhone and iPad with iOS 17 or later and Mac with macOS 14 or later. English.
+- Not on the App Store yet: version 1.0 was waiting for App Store review in December 2026.
 
 ## Questions and answers
 
@@ -47,10 +48,21 @@ Yes, with Pro. Neither regulator prescribes a page layout, only what each entry 
 
 iPhone and iPad with iOS 17 or later, and Mac with macOS 14 or later (with Pro). One purchase covers every device on your Apple Account.
 
+## Free tools and guides
+
+- [FAA pilot currency calculator (14 CFR 61.57)](https://coderalert0.github.io/blocklog-site/faa-currency-calculator.html): Free FAA currency calculator for 14 CFR 61.57: passenger day and night (90 days), instrument (6 approaches, holding, tracking), grace period and IPC.
+- [Flight time calculator](https://coderalert0.github.io/blocklog-site/flight-time-calculator.html): Free flight time calculator: block time from Out and In times (across midnight), Hobbs and tach time, totals in hours and minutes or decimal, and minutes to tenths.
+- [Looking for a LogTen alternative?](https://coderalert0.github.io/blocklog-site/logten-alternative.html): An honest LogTen alternative comparison, checked December 18, 2026: LogTen's prices and 2026 sync change, and how Blocklog's free plan, Mac app and LogTen import compare.
+- [Looking for a ForeFlight logbook alternative?](https://coderalert0.github.io/blocklog-site/foreflight-logbook-alternative.html): An honest look at ForeFlight's logbook, checked December 18, 2026 (plans, features, CSV export), and how Blocklog's free standalone logbook and ForeFlight import compare.
+
 ## Pages
 
-- [App Store listing](https://apps.apple.com/us/app/id6833304516): Pilot Logbook: Blocklog, for iPhone, iPad and Mac
+- App Store: Pilot Logbook: Blocklog is not on the App Store yet (waiting for App Store review)
 - [Home page](https://coderalert0.github.io/blocklog-site/): What Blocklog does, plans and questions
 - [Support](https://coderalert0.github.io/blocklog-site/support.html): Moving logbooks, currency, sync, plans and refunds
 - [Privacy Policy](https://coderalert0.github.io/blocklog-site/privacy.html): No account, no server, no analytics
 - [Terms of Use](https://coderalert0.github.io/blocklog-site/terms.html): Blocklog's terms, on top of Apple's standard licence agreement (https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)
+
+## Optional
+
+- [Full text](https://coderalert0.github.io/blocklog-site/llms-full.txt): The facts, the questions and answers, the free tools and guides in one Markdown file

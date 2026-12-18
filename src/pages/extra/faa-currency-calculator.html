@@ -1,0 +1,58 @@
+kind: tool
+title: FAA Pilot Currency Calculator: 14 CFR 61.57 Day, Night and IFR
+description: Free FAA currency calculator for 14 CFR 61.57: passenger day and night (90 days), instrument (6 approaches, holding, tracking), grace period and IPC.
+h1: FAA pilot currency calculator (14 CFR 61.57)
+nav: Currency calculator
+card: Passenger day and night (3 takeoffs and landings in 90 days) and instrument currency under 14 CFR 61.57, with the rule's text beside the answer.
+answer: Enter your recent flights and see whether you meet 14 CFR 61.57 today: carrying passengers by day (61.57(a)) and at night (61.57(b)), and acting as pilot in command under IFR (61.57(c)), with the date each one runs out, how long you can regain instrument currency without an IPC (61.57(d)), and the regulation's own words. It runs in your browser and keeps nothing.
+updated: 2026-12-18
+cta_title: Currency worked out from every flight you log
+cta_text: Blocklog checks 61.57 day, night and instrument currency, the flight review and your medical from your logbook, and imports LogTen, ForeFlight and MyFlightbook. Free and unlimited on one device.
+scripts: tools/currency.js, tools/currency-ui.js
+related: flight-time-calculator, logten-alternative, foreflight-logbook-alternative
+source: eCFR: 14 CFR 61.57 Recent flight experience: Pilot in command (text current as of December 16, 2026) | https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-A/section-61.57
+source: FAA Office of the Chief Counsel: interpretation to Wynne (2008), the six calendar months of 61.57(c) after a practical test or IPC | https://www.faa.gov/media/14991
+---
+<noscript><p class="notice">This calculator needs JavaScript. The rule's text is below, so you can still check by hand.</p></noscript>
+
+<div class="tool-card" id="calc">
+  <h2>Your recent flights</h2>
+  <p>Enter flights in one category and class of aircraft (and one type, if it needs a type rating), as sole manipulator of the controls. Leave out what doesn't apply.</p>
+  <div class="tool-grid">
+    <div><label for="asof">Check currency on</label><input id="asof" type="date"></div>
+    <div><label class="check" for="tailwheel"><input type="checkbox" id="tailwheel"> Tailwheel airplane</label></div>
+  </div>
+  <div id="flights"></div>
+  <div class="tool-actions">
+    <button type="button" class="btn-small" id="add">Add a flight</button>
+    <button type="button" class="btn-small" id="example">Fill in an example</button>
+    <button type="button" class="btn-small" id="reset">Clear all</button>
+  </div>
+  <output id="result" class="tool-result" aria-live="polite"></output>
+</div><!-- /tool-card -->
+
+<section class="tool-notes" aria-labelledby="how-h">
+<h2 id="how-h">How the calculator reads the rule</h2>
+<ul>
+<li><strong>Night</strong> means 61.57(b)'s period: from 1 hour after sunset to 1 hour before sunrise. Count only the takeoffs and full-stop landings you made in that period; the calculator doesn't work out sunset. (Night for logging night time, in 14 CFR 1.1, is a different period.)</li>
+<li><strong>90 days:</strong> takeoffs and landings on a given day count through the 90th day after it. Landings on January 1 count through April 1.</li>
+<li><strong>Day currency</strong> counts every takeoff and landing, day or night; in a tailwheel airplane only full-stop landings count, as 61.57(a)(1)(ii) says.</li>
+<li><strong>Instrument:</strong> the six approaches, holding and intercepting and tracking count when they fall in the 6 calendar months before the month of the flight. Like the Blocklog app, the calculator also counts tasks logged earlier in the month of the flight; the rule's text doesn't mention them, so if your currency depends on them, ask your CFI.</li>
+<li><strong>Current through</strong> for instrument is the last day of the sixth calendar month after the month you completed the tasks. Six approaches in January keep you current through July 31.</li>
+<li><strong>After it lapses:</strong> 61.57(d) requires an instrument proficiency check once you have failed to meet (c) for more than six calendar months. Until then, logging the (c) tasks again restores currency: in an aircraft in actual or simulated instrument conditions, or in a full flight simulator, flight training device or aviation training device as (c)(2) allows. While not current, you can't act as pilot in command under IFR.</li>
+<li><strong>An IPC</strong>, or passing the instrument rating practical test, starts the six calendar months again: the FAA's Chief Counsel said so in a 2008 interpretation.</li>
+<li><strong>Simulators:</strong> 61.57(a)(3) and (b)(2) allow takeoffs and landings in approved simulators only within an approved course at a Part 142 training center. Enter them only if that's how you did them.</li>
+</ul>
+<h2>What it doesn't do</h2>
+<ul>
+<li>It isn't legal advice or an FAA determination. You are responsible for meeting the regulations; check with a CFI or the FAA when you're unsure.</li>
+<li>It doesn't cover the flight review (61.56), your medical certificate (61.23), gliders' instrument rules (61.57(c)(3)), the exceptions for pilots flying for certificate holders (61.57(e)), or other countries' rules.</li>
+<li>It keeps nothing: close the page and the flights are gone.</li>
+</ul>
+<h2 id="text-h">The rule's text</h2>
+<p>From 14 CFR 61.57, as published on the eCFR (current as of December 16, 2026):</p>
+<blockquote class="reg"><p>(a) General experience. (1) Except as provided in paragraph (e) of this section, no person may act as a pilot in command of an aircraft carrying persons or of an aircraft certificated for more than one pilot flight crewmember unless that person has made at least three takeoffs and three landings within the preceding 90 days, and— (i) The person acted as the sole manipulator of the flight controls; and (ii) The required takeoffs and landings were performed in an aircraft of the same category, class, and type (if a class or type rating is required), and, if the aircraft to be flown is an airplane with a tailwheel, the takeoffs and landings must have been made to a full stop in an airplane with a tailwheel.</p></blockquote>
+<blockquote class="reg"><p>(b) Night takeoff and landing experience. (1) Except as provided in paragraph (e) of this section, no person may act as pilot in command of an aircraft carrying persons during the period beginning 1 hour after sunset and ending 1 hour before sunrise, unless within the preceding 90 days that person has made at least three takeoffs and three landings to a full stop during the period beginning 1 hour after sunset and ending 1 hour before sunrise, and— (i) That person acted as sole manipulator of the flight controls; and (ii) The required takeoffs and landings were performed in an aircraft of the same category, class, and type (if a class or type rating is required).</p></blockquote>
+<blockquote class="reg"><p>(c) Instrument experience. Except as provided in paragraph (e) of this section, a person may act as pilot in command under IFR or weather conditions less than the minimums prescribed for VFR only if: (1) Use of an airplane, powered-lift, helicopter, or airship for maintaining instrument experience. Within the 6 calendar months preceding the month of the flight, that person performed and logged at least the following tasks and iterations in an airplane, powered-lift, helicopter, or airship, as appropriate, for the instrument rating privileges to be maintained in actual weather conditions, or under simulated conditions using a view-limiting device that involves having performed the following— (i) Six instrument approaches. (ii) Holding procedures and tasks. (iii) Intercepting and tracking courses through the use of navigational electronic systems. (2) Use of a full flight simulator, flight training device, or aviation training device for maintaining instrument experience. A pilot may accomplish the requirements in paragraph (c)(1) of this section in a full flight simulator, flight training device, or aviation training device provided the device represents the category of aircraft for the instrument rating privileges to be maintained and the pilot performs the tasks and iterations in simulated instrument conditions. A person may complete the instrument experience in any combination of an aircraft, full flight simulator, flight training device, or aviation training device.</p></blockquote>
+<blockquote class="reg"><p>(d) Instrument proficiency check. (1) Except as provided in paragraph (e) of this section, a person who has failed to meet the instrument experience requirements of paragraph (c) of this section for more than six calendar months may reestablish instrument currency only by completing an instrument proficiency check.</p></blockquote>
+</section>

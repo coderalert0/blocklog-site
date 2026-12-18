@@ -88,3 +88,38 @@ table.compare th, table.compare td { padding:10px 14px; border-bottom:1px solid 
 table.compare th { background:var(--raised); }
 .table-scroll { overflow-x:auto; }
 footer .in { grid-template-columns:2fr 1fr; }
+
+/* "Coming soon" in place of the App Store badge until Blocklog is on the App Store (src/build.py LIVE). */
+.soon { display:inline-flex; flex-direction:column; justify-content:center; min-height:50px; padding:6px 16px; border-radius:14px; background:var(--text); color:var(--bg); font-weight:700; line-height:1.25; }
+.soon small { font-weight:500; font-size:13px; opacity:.85; }
+section[id], aside[id] { scroll-margin-top:80px; }
+
+/* Free tools: calculator pages (tools/*.js) */
+.tool .answer p { font-size:17px; }
+.tool-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin:22px 0; }
+.tool-card h2 { font-size:22px; margin:0 0 8px; } .tool-card p { margin:0 0 10px; }
+.tool-card label { display:block; font-weight:700; font-size:15px; color:var(--text); margin:0 0 4px; }
+.tool-card label.check { display:flex; align-items:center; gap:8px; font-weight:600; }
+.tool-card input[type=number], .tool-card input[type=text], .tool-card input[type=date], .tool-card input:not([type]), .tool-card select, .tool-card textarea {
+  width:100%; font:inherit; font-size:16px; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:8px 11px; }
+.tool-card input:focus-visible, .tool-card select:focus-visible, .tool-card textarea:focus-visible, .btn-small:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+.tool-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px 14px; margin:12px 0; }
+.tool-grid > div { display:flex; flex-direction:column; justify-content:flex-end; }
+.flight { border:1px solid var(--line); border-radius:16px; padding:10px 14px 4px; margin:12px 0; }
+.flight legend { font-weight:800; padding:0 6px; }
+.tool-actions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; align-items:center; }
+.btn-small { font:inherit; font-size:15px; font-weight:700; cursor:pointer; padding:8px 14px; border-radius:12px; border:1px solid var(--line); background:var(--raised); color:var(--text); }
+.tool-result { display:block; margin:12px 0 4px; padding:14px 16px; border-radius:16px; background:var(--raised); border:1px solid var(--line); color:var(--text); font-variant-numeric:tabular-nums; }
+.tool-result:empty { display:none; }
+.status { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+.status li { padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:var(--surface); }
+.status .ok { border-left:6px solid #2e7d4f; } .status .warn { border-left:6px solid #b26a00; } .status .bad { border-left:6px solid #b3261e; }
+.status strong { display:block; }
+.hint { color:var(--muted); font-size:14px; }
+.notice { background:#fff6df; border:1px solid rgba(232,154,12,.45); border-radius:14px; padding:12px 16px; color:#3b2a00; }
+.reg { border-left:4px solid var(--line); margin:12px 0; padding:4px 0 4px 16px; color:var(--body); }
+.tool-notes { margin-top:30px; }
+.compare-table td, .compare-table th { vertical-align:top; }
+/* Links inside running text are underlined, so they don't rely on colour alone (WCAG 1.4.1). */
+main :is(p, li, td, figcaption, blockquote) a:not(.btn):not(.badge):not(.nav-cta) { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px; }
+main .guides a, main .crumbs a { text-decoration:none !important; }

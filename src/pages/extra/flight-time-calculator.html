@@ -1,0 +1,62 @@
+kind: tool
+title: Flight Time Calculator: Add Up Logbook Hours, h:mm to Decimal
+description: Free flight time calculator: block time from Out and In times (across midnight), Hobbs and tach time, totals in hours and minutes or decimal, and minutes to tenths.
+h1: Flight time calculator
+nav: Flight time calculator
+card: Block time from Out and In, Hobbs and tach time, logbook totals in h:mm or decimal, and minutes to tenths of an hour.
+answer: Add up flight times the way logbooks write them: from Out and In clock times (including flights that land after midnight), from Hobbs or tach readings, or typed as hours and minutes (1:20) or decimal hours (1.3). Totals show in hours and minutes and in decimal hours, and a converter turns minutes into tenths. It runs in your browser and keeps nothing.
+updated: 2026-12-18
+cta_title: Block time, night and cross-country, filled in for you
+cta_text: In Blocklog you type the airports and your Out and In times; it works out block time, night from the sun at each airport, and cross-country distance, and totals every column of the FAA 8710 form.
+scripts: tools/flighttime.js, tools/flighttime-ui.js
+related: faa-currency-calculator, logten-alternative, foreflight-logbook-alternative
+source: eCFR: 14 CFR 1.1 General definitions (flight time; night) | https://www.ecfr.gov/current/title-14/chapter-I/subchapter-A/part-1/section-1.1
+---
+<noscript><p class="notice">This calculator needs JavaScript.</p></noscript>
+
+<div class="tool-card" id="legs">
+  <h2>1. Add up flights</h2>
+  <p>For each flight, enter Out and In on a 24-hour clock (both in UTC, or both in the same local time), or type the time itself as 1:20 or 1.3.</p>
+  <div id="rows"></div>
+  <div class="tool-actions">
+    <button type="button" class="btn-small" id="add-row">Add a flight</button>
+    <button type="button" class="btn-small" id="clear-rows">Clear all</button>
+  </div>
+  <output id="total" class="tool-result" aria-live="polite"></output>
+</div><!-- /tool-card -->
+
+<div class="tool-card" id="meters">
+  <h2>2. Hobbs or tach time</h2>
+  <div class="tool-grid">
+    <div><label for="m-start">Reading at the start</label><input id="m-start" type="number" min="0" step="0.1" inputmode="decimal"></div>
+    <div><label for="m-end">Reading at the end</label><input id="m-end" type="number" min="0" step="0.1" inputmode="decimal"></div>
+  </div>
+  <output id="meter-result" class="tool-result" aria-live="polite"></output>
+</div><!-- /tool-card -->
+
+<div class="tool-card" id="convert">
+  <h2>3. Convert a time</h2>
+  <div class="tool-grid">
+    <div><label for="c-in">Time (1:20, 1.33 or 80m)</label><input id="c-in" type="text" autocomplete="off" inputmode="decimal"></div>
+  </div>
+  <output id="convert-result" class="tool-result" aria-live="polite"></output>
+  <details>
+    <summary>Minutes to tenths of an hour</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Minutes</th><th scope="col">Exact hours</th><th scope="col">To the nearest tenth</th></tr></thead>
+      <tbody id="tenths"></tbody>
+    </table></div>
+  </details>
+</div><!-- /tool-card -->
+
+<section class="tool-notes" aria-labelledby="notes-h">
+<h2 id="notes-h">What it does and doesn't do</h2>
+<ul>
+<li><strong>Times are added in whole minutes</strong> and only rounded for display, so three flights of 0:20 make exactly 1:00 (1.0), not 0.9 from adding 0.3 three times.</li>
+<li><strong>Tenths are rounded half up:</strong> 3 minutes (0.05 hours) shows as 0.1. Some pilots and operators use their own minutes-to-tenths table; use the exact hours if yours differs.</li>
+<li><strong>Out and In on one clock.</strong> If you fly across time zones, enter both in UTC. An In time earlier than the Out time is taken as the next day; a flight longer than 24 hours isn't handled.</li>
+<li><strong>Block time isn't always flight time.</strong> 14 CFR 1.1 defines flight time as "pilot time that commences when an aircraft moves under its own power for the purpose of flight and ends when the aircraft comes to rest after landing". Log what the rules you fly under ask for.</li>
+<li><strong>Hobbs and tach:</strong> 0.1 on the meter is 6 minutes.</li>
+<li>It keeps nothing: close the page and the times are gone.</li>
+</ul>
+</section>

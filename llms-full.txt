@@ -1,0 +1,199 @@
+# Blocklog
+
+> Blocklog is a pilot logbook app for iPhone, iPad and Mac. It fills in block time, night and cross-country from the airports and times entered, checks FAA currency, totals every column of the FAA 8710 form, signs AC 61-65K endorsements, and imports logbooks from LogTen, ForeFlight and MyFlightbook. It's free and unlimited on one device; Blocklog Pro adds iCloud sync, the Mac app and printed logbook pages.
+
+Blocklog's currency, night and cross-country figures are aids: check them against the regulations. Blocklog is not affiliated with the FAA, Transport Canada, CASA, EASA, the UK CAA, LogTen, ForeFlight or MyFlightbook. Facts checked on November 12, 2026. Source: https://coderalert0.github.io/blocklog-site/
+
+## Key facts
+
+- Free, forever, on one device: unlimited flights, FAA currency, totals with 7/30/90/365-day windows and the 8710 grid, every import and export (CSV and full JSON backup), AC 61-65K endorsements, photos on flights, charts, a route map, a people list with per-instructor totals, batch edit and 30 daily snapshots. No ads.
+- Blocklog Pro costs $49.99 a year (first month free) or $4.99 a month in the US; Lifetime Pro is $149.99 once. One purchase covers iPhone, iPad and Mac.
+- Pro adds iCloud sync (through the user's own private iCloud database, merged field by field), the Mac app, printable logbook pages in FAA, EASA, UK CAA, Transport Canada and CASA layouts, a one-page experience summary, saved reports (chosen figures and time windows, as PDF or CSV), more than one logbook and custom fields.
+- If Pro ends, nothing is taken away: the logbook and everything free keep working; sync, Mac editing and printing stop.
+- Imports LogTen (tab-separated export), ForeFlight (logbook CSV), MyFlightbook (CSV) and spreadsheets, with a preview of every flight and an undo snapshot.
+- Currency: passenger day and night (14 CFR 61.57(a), (b)), instrument with grace period and IPC (61.57(c)), flight review (61.56), the medical certificate's expiry for the privileges used (61.23(d)), a student's 90-day solo endorsement (61.87(n), (p)), and currencies the pilot defines (for example NVG: so many flights, landings, approaches or hours in so many days). Optional reminders two weeks before any of them lapses. Night is computed from civil twilight at each airport (14 CFR 1.1).
+- Progress toward a certificate: private, instrument, commercial and ATP (airplane) hour requirements (14 CFR 61.109, 61.65, 61.129, 61.159) counted from the logbook, free.
+- Also free: Siri and Shortcuts (total time, currency, log a flight), a flight timer (Now for Out, Off, On and In), totals by aircraft type and by category and class, hours as decimal or hours and minutes, a duplicate finder, each flight's change history, undo after a delete, and a spreadsheet template for paper logbooks.
+- Privacy: no account, no Blocklog server, no analytics. App Store privacy label: Data Not Collected.
+- Runs on iPhone and iPad with iOS 17 or later and Mac with macOS 14 or later. English.
+- Not on the App Store yet: version 1.0 was waiting for App Store review in December 2026.
+
+## Questions and answers
+
+### Can I move my logbook from LogTen, ForeFlight or MyFlightbook?
+
+Yes, free. Export from LogTen (Export Flights, tab-separated), ForeFlight (logbook CSV) or MyFlightbook (CSV), then open the file in Blocklog from Import & Export. You see every flight before it's saved, and an import can be undone from Backups.
+
+### Is Blocklog really free?
+
+Yes: unlimited flights on one device, currency, totals, every import and export, endorsements and backups, with no ads and no time limit. Blocklog Pro ($49.99 a year, $4.99 a month or $149.99 once in the US) adds iCloud sync, the Mac app, printed logbook pages, more than one logbook and custom fields.
+
+### What happens to my logbook if I stop paying?
+
+Nothing is taken away. Every flight stays on your device, you can keep adding flights, and you can export everything. Only sync, the Mac editing and printing stop.
+
+### Where is my logbook stored?
+
+On your device and, if you turn on sync, in your own private iCloud database. There is no Blocklog server and no account; we never see your flights.
+
+### Which currency rules does Blocklog check?
+
+The FAA's: passenger currency by day and night under 14 CFR 61.57(a) and (b), instrument currency under 61.57(c) including the six-month grace period and an IPC, and the flight review under 61.56. Add your medical certificate and it shows the date it runs out for the privileges you use (61.23(d)); a student's solo endorsement shows its 90 days (61.87(n) and (p)). You can add rules of your own, such as NVG or a company currency: so many flights, landings, approaches or hours in so many days. Check the rules yourself before you fly; the app is an aid, not a legal determination.
+
+### Can I print a logbook for Transport Canada or CASA?
+
+Yes, with Pro. Neither regulator prescribes a page layout, only what each entry must hold (CARs 401.08 and CASR 61.345), so Blocklog's pages follow the column layout of each country's common paper logbook. CASA pages carry your date of birth and a true-copy certification on every page for your signature.
+
+### Which devices does it run on?
+
+iPhone and iPad with iOS 17 or later, and Mac with macOS 14 or later (with Pro). One purchase covers every device on your Apple Account.
+
+
+---
+
+# FAA pilot currency calculator (14 CFR 61.57)
+
+> Enter your recent flights and see whether you meet 14 CFR 61.57 today: carrying passengers by day (61.57(a)) and at night (61.57(b)), and acting as pilot in command under IFR (61.57(c)), with the date each one runs out, how long you can regain instrument currency without an IPC (61.57(d)), and the regulation's own words. It runs in your browser and keeps nothing.
+
+Source page: https://coderalert0.github.io/blocklog-site/faa-currency-calculator.html (checked December 18, 2026)
+
+## How the calculator reads the rule
+- Night means 61.57(b)'s period: from 1 hour after sunset to 1 hour before sunrise. Count only the takeoffs and full-stop landings you made in that period; the calculator doesn't work out sunset. (Night for logging night time, in 14 CFR 1.1, is a different period.)
+- 90 days: takeoffs and landings on a given day count through the 90th day after it. Landings on January 1 count through April 1.
+- Day currency counts every takeoff and landing, day or night; in a tailwheel airplane only full-stop landings count, as 61.57(a)(1)(ii) says.
+- Instrument: the six approaches, holding and intercepting and tracking count when they fall in the 6 calendar months before the month of the flight. Like the Blocklog app, the calculator also counts tasks logged earlier in the month of the flight; the rule's text doesn't mention them, so if your currency depends on them, ask your CFI.
+- Current through for instrument is the last day of the sixth calendar month after the month you completed the tasks. Six approaches in January keep you current through July 31.
+- After it lapses: 61.57(d) requires an instrument proficiency check once you have failed to meet (c) for more than six calendar months. Until then, logging the (c) tasks again restores currency: in an aircraft in actual or simulated instrument conditions, or in a full flight simulator, flight training device or aviation training device as (c)(2) allows. While not current, you can't act as pilot in command under IFR.
+- An IPC, or passing the instrument rating practical test, starts the six calendar months again: the FAA's Chief Counsel said so in a 2008 interpretation.
+- Simulators: 61.57(a)(3) and (b)(2) allow takeoffs and landings in approved simulators only within an approved course at a Part 142 training center. Enter them only if that's how you did them.
+
+## What it doesn't do
+- It isn't legal advice or an FAA determination. You are responsible for meeting the regulations; check with a CFI or the FAA when you're unsure.
+- It doesn't cover the flight review (61.56), your medical certificate (61.23), gliders' instrument rules (61.57(c)(3)), the exceptions for pilots flying for certificate holders (61.57(e)), or other countries' rules.
+- It keeps nothing: close the page and the flights are gone.
+
+## The rule's text
+From 14 CFR 61.57, as published on the eCFR (current as of December 16, 2026):
+(a) General experience. (1) Except as provided in paragraph (e) of this section, no person may act as a pilot in command of an aircraft carrying persons or of an aircraft certificated for more than one pilot flight crewmember unless that person has made at least three takeoffs and three landings within the preceding 90 days, and— (i) The person acted as the sole manipulator of the flight controls; and (ii) The required takeoffs and landings were performed in an aircraft of the same category, class, and type (if a class or type rating is required), and, if the aircraft to be flown is an airplane with a tailwheel, the takeoffs and landings must have been made to a full stop in an airplane with a tailwheel.
+(b) Night takeoff and landing experience. (1) Except as provided in paragraph (e) of this section, no person may act as pilot in command of an aircraft carrying persons during the period beginning 1 hour after sunset and ending 1 hour before sunrise, unless within the preceding 90 days that person has made at least three takeoffs and three landings to a full stop during the period beginning 1 hour after sunset and ending 1 hour before sunrise, and— (i) That person acted as sole manipulator of the flight controls; and (ii) The required takeoffs and landings were performed in an aircraft of the same category, class, and type (if a class or type rating is required).
+(c) Instrument experience. Except as provided in paragraph (e) of this section, a person may act as pilot in command under IFR or weather conditions less than the minimums prescribed for VFR only if: (1) Use of an airplane, powered-lift, helicopter, or airship for maintaining instrument experience. Within the 6 calendar months preceding the month of the flight, that person performed and logged at least the following tasks and iterations in an airplane, powered-lift, helicopter, or airship, as appropriate, for the instrument rating privileges to be maintained in actual weather conditions, or under simulated conditions using a view-limiting device that involves having performed the following— (i) Six instrument approaches. (ii) Holding procedures and tasks. (iii) Intercepting and tracking courses through the use of navigational electronic systems. (2) Use of a full flight simulator, flight training device, or aviation training device for maintaining instrument experience. A pilot may accomplish the requirements in paragraph (c)(1) of this section in a full flight simulator, flight training device, or aviation training device provided the device represents the category of aircraft for the instrument rating privileges to be maintained and the pilot performs the tasks and iterations in simulated instrument conditions. A person may complete the instrument experience in any combination of an aircraft, full flight simulator, flight training device, or aviation training device.
+(d) Instrument proficiency check. (1) Except as provided in paragraph (e) of this section, a person who has failed to meet the instrument experience requirements of paragraph (c) of this section for more than six calendar months may reestablish instrument currency only by completing an instrument proficiency check.
+
+## Sources
+
+- [eCFR: 14 CFR 61.57 Recent flight experience: Pilot in command (text current as of December 16, 2026)](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-A/section-61.57)
+- [FAA Office of the Chief Counsel: interpretation to Wynne (2008), the six calendar months of 61.57(c) after a practical test or IPC](https://www.faa.gov/media/14991)
+
+
+---
+
+# Flight time calculator
+
+> Add up flight times the way logbooks write them: from Out and In clock times (including flights that land after midnight), from Hobbs or tach readings, or typed as hours and minutes (1:20) or decimal hours (1.3). Totals show in hours and minutes and in decimal hours, and a converter turns minutes into tenths. It runs in your browser and keeps nothing.
+
+Source page: https://coderalert0.github.io/blocklog-site/flight-time-calculator.html (checked December 18, 2026)
+
+## What it does and doesn't do
+- Times are added in whole minutes and only rounded for display, so three flights of 0:20 make exactly 1:00 (1.0), not 0.9 from adding 0.3 three times.
+- Tenths are rounded half up: 3 minutes (0.05 hours) shows as 0.1. Some pilots and operators use their own minutes-to-tenths table; use the exact hours if yours differs.
+- Out and In on one clock. If you fly across time zones, enter both in UTC. An In time earlier than the Out time is taken as the next day; a flight longer than 24 hours isn't handled.
+- Block time isn't always flight time. 14 CFR 1.1 defines flight time as "pilot time that commences when an aircraft moves under its own power for the purpose of flight and ends when the aircraft comes to rest after landing". Log what the rules you fly under ask for.
+- Hobbs and tach: 0.1 on the meter is 6 minutes.
+- It keeps nothing: close the page and the times are gone.
+
+## Sources
+
+- [eCFR: 14 CFR 1.1 General definitions (flight time; night)](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-A/part-1/section-1.1)
+
+
+---
+
+# Looking for a LogTen alternative?
+
+> LogTen costs $79.99 a year (Basic) or $129.99 a year (Pro, which adds the Mac app), and is free for your first 50 hours. In 2026 it rebuilt its sync and backup; its help center says versions before 2026.2 can no longer sync once the old system is retired. Blocklog is free and unlimited on one device, with Pro at $49.99 a year (iCloud sync, the Mac app, printed pages) or $149.99 once, and it imports LogTen's tab-separated flight export. Blocklog isn't on the App Store yet: version 1.0 is waiting for App Store review.
+
+Source page: https://coderalert0.github.io/blocklog-site/logten-alternative.html (checked December 18, 2026)
+
+LogTen is one of the best-known pilot logbook apps for iPhone, iPad and Mac. This page sets out what we could check about it on December 18, 2026, from LogTen's own website and help center, next to the same facts for Blocklog, our logbook. We make Blocklog, so read it as that: everything about LogTen below links to LogTen's own pages, and prices and features change.
+
+## Side by side
+| LogTen (from logten.com) | Blocklog |
+Price (US) | LogTen Basic $79.99 a year; LogTen Pro $129.99 a year | Free and unlimited on one device; Pro $49.99 a year or $4.99 a month; Lifetime Pro $149.99 once |
+Free use | "Free for your first 50 hours logged" | Free with no flight or time limit on one device |
+Mac app | Included in LogTen Pro | Included in Blocklog Pro (one purchase covers iPhone, iPad and Mac) |
+Sync and backup | Cloud sync and backup, rebuilt in 2026 (version 2026.2) | Optional iCloud sync through your own private iCloud database (Pro), merged field by field; daily snapshots and full backup files on every plan |
+Spreadsheet export | Export Flights (Tab), a tab-separated text file; LogTen says it is not a complete backup | CSV and a full JSON backup, free |
+Availability | On the App Store | Not on the App Store yet: 1.0 is waiting for App Store review |
+
+## LogTen's 2026 sync change, in its own words
+LogTen's help center article on the 2026.2 sync and backup upgrade (dated September 3, 2026) says it has "rebuilt how LogTen syncs and backs up your logbook to make it faster and more dependable", that "the previous sync and backup system is being retired", and that once it is, "versions earlier than 2026.2 can no longer sync between devices or create new cloud backups". It also says "devices on earlier versions won't sync with devices that have already upgraded", and that existing cloud backups and each device's local logbook stay stored. If you use LogTen on several devices, its advice is to update every one of them.
+
+## What Blocklog does differently
+- The free plan is the whole logbook on one device: unlimited flights, FAA currency (61.57, 61.56, your medical under 61.23), totals with the 8710 grid, every import and export, AC 61-65K endorsements, photos, charts and 30 daily snapshots.
+- Sync goes through your own iCloud. There's no Blocklog server or account. With Pro, each logbook entry is synced as its own record and edits are merged field by field, so an edit on your iPad doesn't overwrite a different edit on your iPhone.
+- Your logbook never locks. If Pro ends, every flight stays and the free features keep working; sync, Mac editing and printing stop.
+- Printed pages (Pro) in FAA, EASA, UK CAA, Transport Canada and CASA layouts.
+What Blocklog doesn't have: it's new, it's in English only, and it isn't on the App Store yet. LogTen has years of features we haven't matched; compare the ones you use.
+
+## Moving your flights from LogTen
+- In LogTen, go to Reports › Exporters and generate Export Flights (Tab). LogTen saves a .txt file with every flight field. Keep LogTen's own backup too: LogTen says this export isn't a complete backup (it leaves out signatures and images, for example).
+- In Blocklog, open Import & Export and choose the file. You see every flight before anything is saved, and the import can be undone from Backups.
+- Check your totals against LogTen's. If something didn't come across, email us the file (the address is on the support page) so we can fix the importer.
+
+## Questions
+Is Blocklog free?Yes, unlimited on one device with no ads or time limit. Blocklog Pro ($49.99 a year, $4.99 a month or $149.99 once, in the US) adds iCloud sync, the Mac app, printed logbook pages, more than one logbook and custom fields.
+Can I keep using LogTen while I try Blocklog?Yes. Exporting from LogTen doesn't change your LogTen logbook, and importing into Blocklog doesn't touch LogTen.
+When will Blocklog be on the App Store?Version 1.0 is waiting for Apple's review, so it can't be downloaded yet.
+
+## Sources
+
+- [LogTen: Pricing (checked December 18, 2026)](https://logten.com/pricing/)
+- [LogTen Help Center: FAQs, LogTen 2026.2 Sync & Backup Upgrade (September 3, 2026)](https://support.logten.com/en/articles/14290396-faqs-logten-2026-2-sync-backup-upgrade)
+- [LogTen Help Center: Spreadsheet Export (Export Flights (Tab))](https://support.logten.com/en/articles/11632689-spreadsheet-export)
+
+
+---
+
+# Looking for a ForeFlight logbook alternative?
+
+> ForeFlight's logbook comes with its flight planning plans: ForeFlight lists Digital Logbook in its Starter plan ($130 a year, billed annually, in the US) and its higher plans include everything in Starter. You can export the logbook as a CSV from ForeFlight on the Web. Blocklog is a standalone logbook, free and unlimited on one device, that imports that CSV; Pro ($49.99 a year) adds iCloud sync, the Mac app and printed pages. Blocklog isn't on the App Store yet: version 1.0 is waiting for App Store review.
+
+Source page: https://coderalert0.github.io/blocklog-site/foreflight-logbook-alternative.html (checked December 18, 2026)
+
+ForeFlight is the flight planning app many US pilots already pay for, and its logbook comes with it. This page sets out what we could check on December 18, 2026, from ForeFlight's own website and support center, next to Blocklog, the logbook we make. Read it knowing who wrote it: everything about ForeFlight links to ForeFlight's own pages, and plans and prices change.
+
+## Side by side
+| ForeFlight Logbook (from foreflight.com) | Blocklog |
+How you get it | Part of ForeFlight's plans: "Digital Logbook" is listed in Starter, and Essential and Premium include everything in Starter. ForeFlight's logbook page also mentions it as an add-on. | A standalone logbook app |
+Price (US) | Starter $130 a year, Essential $260 a year, Premium $390 a year, each billed annually; these plans include flight planning, charts and weather | Free and unlimited on one device; Pro $49.99 a year or $4.99 a month; Lifetime Pro $149.99 once |
+Devices | iPad, iPhone and ForeFlight on the Web | iPhone and iPad; the Mac app with Pro |
+Currency | "Color-Coded Recency Tracking" for IFR, type ratings, night passengers, medical, CFI renewal and more | 61.57 day, night and instrument with the grace period and IPC, 61.56 flight review, medical (61.23), student solo endorsement, and currencies you define |
+8710 | An 8710 report "formatted just like the actual FAA Airman Certificate / Rating Application" | Totals for every 8710 column, all time or by 7, 30, 90 or 365 days |
+Endorsements | Digital endorsements signed with a finger or stylus; "Over 60 Built-In Endorsement Templates" | AC 61-65K endorsements with signatures |
+Logging from the flight | Recorded track logs can create draft logbook entries automatically | A flight timer (Now for Out, Off, On and In); night and cross-country worked out from the airports and times |
+Export | CSV from ForeFlight on the Web (Logbook › Export); optional emailed export every 30 days | CSV and a full JSON backup, free |
+Availability | On the App Store | Not on the App Store yet: 1.0 is waiting for App Store review |
+
+## When a separate logbook makes sense
+If you fly with ForeFlight every day and your plan includes the logbook, keeping it there is simple. Pilots look at a separate logbook when they want:
+- A logbook that doesn't depend on a flight planning subscription. Blocklog's free plan is the whole logbook on one device, and if Blocklog Pro ends nothing is taken away.
+- A Mac app for working through a big logbook at a desk.
+- Printed logbook pages in FAA, EASA, UK CAA, Transport Canada or CASA layouts (Pro).
+- Their data on their own devices: Blocklog has no account and no server; sync, if you turn it on, goes through your own iCloud.
+What Blocklog doesn't do: flight planning, charts, weather or track logs. It's a logbook only, and it's new: compare the features you use.
+
+## Moving your flights from ForeFlight
+- On a computer, log into ForeFlight on the Web, open Logbook, choose the Export tab and click Export to download the CSV (ForeFlight's own steps).
+- In Blocklog, open Import & Export and choose the file. You see every flight before anything is saved, and the import can be undone from Backups.
+- Check your totals against ForeFlight's. If something didn't come across, email us the file (the address is on the support page) so we can fix the importer.
+
+## Questions
+Can I keep ForeFlight for planning and use Blocklog as my logbook?Yes. They don't need each other: export your logbook from ForeFlight once to bring your history across, then log in Blocklog.
+Is Blocklog free?Yes, unlimited on one device with no ads or time limit. Blocklog Pro ($49.99 a year, $4.99 a month or $149.99 once, in the US) adds iCloud sync, the Mac app, printed logbook pages, more than one logbook and custom fields.
+When will Blocklog be on the App Store?Version 1.0 is waiting for Apple's review, so it can't be downloaded yet.
+
+## Sources
+
+- [ForeFlight: Plans and pricing (checked December 18, 2026)](https://foreflight.com/pricing/)
+- [ForeFlight: Logbook](https://www.foreflight.com/products/logbook/)
+- [ForeFlight Support: Is it possible to export ForeFlight Logbook data? (last updated February 7, 2025)](https://support.foreflight.com/hc/en-us/articles/215600817-Is-it-possible-to-export-ForeFlight-Logbook-data)

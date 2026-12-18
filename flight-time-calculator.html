@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight Time Calculator: Add Up Logbook Hours, h:mm to Decimal</title>
+<meta name="description" content="Free flight time calculator: block time from Out and In times (across midnight), Hobbs and tach time, totals in hours and minutes or decimal, and minutes to tenths.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://coderalert0.github.io/blocklog-site/flight-time-calculator.html">
+<meta name="theme-color" content="#f8f5ec">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Blocklog">
+<meta property="og:title" content="Flight Time Calculator: Add Up Logbook Hours, h:mm to Decimal">
+<meta property="og:description" content="Free flight time calculator: block time from Out and In times (across midnight), Hobbs and tach time, totals in hours and minutes or decimal, and minutes to tenths.">
+<meta property="og:url" content="https://coderalert0.github.io/blocklog-site/flight-time-calculator.html">
+<meta property="og:image" content="https://coderalert0.github.io/blocklog-site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blocklog's logbook on an iPhone beside the words Every flight, every total, always yours">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Flight time calculator", "url": "https://coderalert0.github.io/blocklog-site/flight-time-calculator.html", "description": "Free flight time calculator: block time from Out and In times (across midnight), Hobbs and tach time, totals in hours and minutes or decimal, and minutes to tenths.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": "en-US", "dateModified": "2026-12-18", "publisher": {"@type": "Organization", "name": "Blocklog", "url": "https://coderalert0.github.io/blocklog-site/", "logo": "https://coderalert0.github.io/blocklog-site/img/icon-512.png"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "citation": ["https://www.ecfr.gov/current/title-14/chapter-I/subchapter-A/part-1/section-1.1"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coderalert0.github.io/blocklog-site/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://coderalert0.github.io/blocklog-site/#tools"}, {"@type": "ListItem", "position": 3, "name": "Flight time calculator", "item": "https://coderalert0.github.io/blocklog-site/flight-time-calculator.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="34" height="34"><span>Blocklog</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="./#how">Features</a>
+      <a href="./#plans">Plans</a>
+      <a href="./#tools" aria-current="page">Free tools</a>
+      <a href="support.html">Support</a>
+      <a class="nav-cta" href="./#get">Coming soon</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="guide tool">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <a href="./#tools">Free tools</a> <span aria-hidden="true">/</span> <span>Flight time calculator</span></nav>
+<article>
+<h1>Flight time calculator</h1>
+<p class="updated">Free, runs in your browser. Checked on <time datetime="2026-12-18">December 18, 2026</time></p>
+<div class="answer"><h2>What it does</h2><p>Add up flight times the way logbooks write them: from Out and In clock times (including flights that land after midnight), from Hobbs or tach readings, or typed as hours and minutes (1:20) or decimal hours (1.3). Totals show in hours and minutes and in decimal hours, and a converter turns minutes into tenths. It runs in your browser and keeps nothing.</p></div>
+<noscript><p class="notice">This calculator needs JavaScript.</p></noscript>
+
+<div class="tool-card" id="legs">
+  <h2>1. Add up flights</h2>
+  <p>For each flight, enter Out and In on a 24-hour clock (both in UTC, or both in the same local time), or type the time itself as 1:20 or 1.3.</p>
+  <div id="rows"></div>
+  <div class="tool-actions">
+    <button type="button" class="btn-small" id="add-row">Add a flight</button>
+    <button type="button" class="btn-small" id="clear-rows">Clear all</button>
+  </div>
+  <output id="total" class="tool-result" aria-live="polite"></output>
+</div><!-- /tool-card -->
+
+<div class="tool-card" id="meters">
+  <h2>2. Hobbs or tach time</h2>
+  <div class="tool-grid">
+    <div><label for="m-start">Reading at the start</label><input id="m-start" type="number" min="0" step="0.1" inputmode="decimal"></div>
+    <div><label for="m-end">Reading at the end</label><input id="m-end" type="number" min="0" step="0.1" inputmode="decimal"></div>
+  </div>
+  <output id="meter-result" class="tool-result" aria-live="polite"></output>
+</div><!-- /tool-card -->
+
+<div class="tool-card" id="convert">
+  <h2>3. Convert a time</h2>
+  <div class="tool-grid">
+    <div><label for="c-in">Time (1:20, 1.33 or 80m)</label><input id="c-in" type="text" autocomplete="off" inputmode="decimal"></div>
+  </div>
+  <output id="convert-result" class="tool-result" aria-live="polite"></output>
+  <details>
+    <summary>Minutes to tenths of an hour</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Minutes</th><th scope="col">Exact hours</th><th scope="col">To the nearest tenth</th></tr></thead>
+      <tbody id="tenths"></tbody>
+    </table></div>
+  </details>
+</div><!-- /tool-card -->
+
+<section class="tool-notes" aria-labelledby="notes-h">
+<h2 id="notes-h">What it does and doesn't do</h2>
+<ul>
+<li><strong>Times are added in whole minutes</strong> and only rounded for display, so three flights of 0:20 make exactly 1:00 (1.0), not 0.9 from adding 0.3 three times.</li>
+<li><strong>Tenths are rounded half up:</strong> 3 minutes (0.05 hours) shows as 0.1. Some pilots and operators use their own minutes-to-tenths table; use the exact hours if yours differs.</li>
+<li><strong>Out and In on one clock.</strong> If you fly across time zones, enter both in UTC. An In time earlier than the Out time is taken as the next day; a flight longer than 24 hours isn't handled.</li>
+<li><strong>Block time isn't always flight time.</strong> 14 CFR 1.1 defines flight time as "pilot time that commences when an aircraft moves under its own power for the purpose of flight and ends when the aircraft comes to rest after landing". Log what the rules you fly under ask for.</li>
+<li><strong>Hobbs and tach:</strong> 0.1 on the meter is 6 minutes.</li>
+<li>It keeps nothing: close the page and the times are gone.</li>
+</ul>
+</section>
+<aside class="app-cta" id="get">
+  <div><h2>Block time, night and cross-country, filled in for you</h2><p>In Blocklog you type the airports and your Out and In times; it works out block time, night from the sun at each airport, and cross-country distance, and totals every column of the FAA 8710 form.</p></div>
+  <span class="soon">Coming soon to the App Store<small>For iPhone, iPad and Mac</small></span>
+</aside>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-A/part-1/section-1.1" rel="noopener">eCFR: 14 CFR 1.1 General definitions (flight time; night)</a></li></ul></section>
+<section class="related"><h2>Related</h2><ul><li><a href="faa-currency-calculator.html">FAA pilot currency calculator (14 CFR 61.57)</a></li><li><a href="logten-alternative.html">Looking for a LogTen alternative?</a></li><li><a href="foreflight-logbook-alternative.html">Looking for a ForeFlight logbook alternative?</a></li></ul></section>
+</article>
+</div>
+</main>
+<footer>
+  <div class="in">
+    <div class="foot-about">
+      <a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28"><span>Blocklog</span></a>
+      <p>Every flight, every total, always yours. iPhone, iPad and Mac.</p>
+      <p>© 2026 Blocklog. Blocklog's currency, night and cross-country figures are aids: check them against the regulations. Blocklog is not affiliated with the FAA, Transport Canada, CASA, EASA, the UK CAA, LogTen, ForeFlight or MyFlightbook.</p>
+    </div>
+    <nav aria-label="Free tools and guides"><p class="foot-title">Free tools and guides</p><a href="faa-currency-calculator.html">Currency calculator</a><a href="flight-time-calculator.html">Flight time calculator</a><a href="logten-alternative.html">LogTen alternative</a><a href="foreflight-logbook-alternative.html">ForeFlight logbook alternative</a></nav>
+    <nav aria-label="App"><p class="foot-title">App</p><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="llms.txt">llms.txt</a></nav>
+  </div>
+</footer>
+<script src="tools/flighttime.js"></script>
+<script src="tools/flighttime-ui.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
